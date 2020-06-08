@@ -56,11 +56,11 @@ func init() {
 
 ```go
 // 设置该请求的 Context
-DB.Context(ctx).Find(&users)
+DB.WithContext(ctx).Find(&users)
 
 // 在 Context 方法设置 context 后，后续的请求都将使用该 context
 // 方便将 context 放在统一入口处理设置，例如:
-tx := DB.Context(ctx)
+tx := DB.WithContext(ctx)
 tx.First(&user, 1)
 tx.Model(&user).Update("role", "admin")
 ```
