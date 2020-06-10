@@ -154,7 +154,7 @@ DB.Where("processed = ?", false).FindInBatches(&results, 100, func(tx *gorm.DB, 
   }
   DB.Save(&results)
 
-	tx.RowsAffected // 返回本批数据的数量
+  tx.RowsAffected // 返回本批数据的数量
 
   batch // 第几批次
 
