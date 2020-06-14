@@ -2,9 +2,9 @@
 
 GORM 2.0 版是基于用户过去几年中的反馈进行思考后的重写，在该发行版本中将会引入不兼容 API 改动。
 
-GORM 2.0 现在处于公测阶段，已在一些生成服务环境中使用，欢迎大家测试反馈！
+GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境之中，欢迎大家测试并提交反馈，以实现更完善的 GORM V2! 如无意外，2.0 正式版将在 2万 star 时正式发布! ;)
 
-(本文为草稿文案，仍在更新中... 本文将仅包含部分较重要更新，详情请参阅文档)
+(本文为草稿文案，仍在更新中... 本文仅包含部分较重要更新，详情请参阅文档，V2 详细文档仍在重写进行中)
 
 **主要更新：**
 
@@ -510,15 +510,14 @@ DB.Clauses(hints.CommentAfter("where", "hint")).Find(&User{}, "id = ?", 1)
 
 ### 全新插件API
 
-GORM 将不同数据库的实现进行了分拆，在使用 `gorm.Open(dialector, &gorm.Config{})` 初始化 `gorm.DB` 时，需要将实现了 `gorm.Dialector` 的数据库 Driver 传入
+GORM 将不同数据库的实现进行了分拆，在使用 `gorm.Open(dialector, &gorm.Config{})` 初始化 `gorm.DB` 时，需要数据库 Driver 实现 `gorm.Dialector` 接口后做为参数传入
 
 在初始化时，需要数据库的 driver 给 `*gorm.DB` 注册、修改、删除 `Callbacks`, 具体包含 `create`, `query`, `update`, `delete`, `row`, `raw` 等类型, 他们的方法类型为 `func(db *gorm.DB)`，详情请参考：
 
-[https://github.com/go-gorm/sqlite/blob/master/sqlite.go](Sqlite 初始化 *gorm.DB)
+* Sqlite 初始化 \*gorm.DB: [https://github.com/go-gorm/sqlite/blob/master/sqlite.go](https://github.com/go-gorm/sqlite/blob/master/sqlite.go)
+* 注册 Callbacks 过程: [https://github.com/go-gorm/gorm/blob/master/callbacks/callbacks.go](https://github.com/go-gorm/gorm/blob/master/callbacks/callbacks.go)
 
-[https://github.com/go-gorm/gorm/blob/master/callbacks/callbacks.go](注册Callbacks过程)
-
-在所注册的 callbacks 中需要在其中某个 `callback` 读取当前操作的 `Statement` 中定义的 `Clauses` 并生成相应的操作并执行，其它的 callbacks 可以为当前的 statement 添加、修改 Clause，或者判断错误等.
+在所注册的 callbacks 中需要某个 `callback` 方法读取当前操作的 `Statement` 中定义的 `Clauses` 并生成相应的操作并执行，其它的 callbacks 可以为当前的 statement 添加、修改 Clause，或者判断错误等
 
 实现详情请参考 [https://github.com/go-gorm/gorm/tree/master/callbacks](https://github.com/go-gorm/gorm/tree/master/callbacks)
 
