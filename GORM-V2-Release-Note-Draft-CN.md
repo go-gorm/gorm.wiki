@@ -101,9 +101,6 @@ for _, user := range users {
 // 在初始化时启用全局 Prepared Statement 模式，所有后续操作都会进行启动缓存
 db, err := gorm.Open(sqlite.Open("gorm.db"), &gorm.Config{PrepareStmt: true})
 
-// 单会话模式
-DB.Session(&Session{PrepareStmt: true}).First(&users, 1)
-
 // 连续会话模式
 tx := DB.Session(&Session{PrepareStmt: true})
 tx.First(&user, 1)
@@ -213,12 +210,12 @@ type Blog struct {
   Locale     string `gorm:"primary_key"`
   Subject    string
   Body       string
-  Tags       []Tag `gorm:"many2many:blog_tags;"`
   // 默认用使用对象的全部主键 (ID, Locale) 来创建关联表
-  SharedTags []Tag `gorm:"many2many:shared_blog_tags;ForeignKey:id;References:id"`
+  Tags       []Tag `gorm:"many2many:blog_tags;"`
   // 对于 BLog, Tag 都将只使用 ID 做为主键
-  LocaleTags []Tag `gorm:"many2many:locale_blog_tags;ForeignKey:id,locale;References:id"`
+  SharedTags []Tag `gorm:"many2many:shared_blog_tags;ForeignKey:id;References:id"`
   // 对于 Blog 使用ID, Locale作为主键, Tag 只使用ID做为主键
+  LocaleTags []Tag `gorm:"many2many:locale_blog_tags;ForeignKey:id,locale;References:id"`
 }
 ```
 
