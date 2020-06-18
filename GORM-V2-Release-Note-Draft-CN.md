@@ -266,7 +266,7 @@ gorm.Model(&users).Association("Team").Delete(&userA)
 gorm.Model(&users).Association("Team").Count()
 
 // 对于 Append, Replace 方法，如果想操作批量数据，输入参数的长度必须与批量数据的长度相同
-// 例如：有三个用户，将 userA 添加到 user1 组，userB 添加到 user2 组，userA, user, userC 添加到 user3 组
+// 例如：有三个用户，将 userA 添加到 user1 组，userB 添加到 user2 组，userA, userB, userC 添加到 user3 组
 var users = []User{user1, user2, user3}
 gorm.Model(&users).Association("Team").Append(&userA, &userB, &[]User{userA, userB, userC})
 // 将 user1 的组员重置为只有 userA，将 user2 组员重置为 userB, 将 user3 组员重置为　userA, userB, userC
