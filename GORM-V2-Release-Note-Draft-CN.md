@@ -29,7 +29,7 @@ GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境�
 #### 安装
 
 ```sh
-go get gorm.io/gorm@v0.2.6
+go get gorm.io/gorm@v0.2.7
 ```
 
 #### 使用
