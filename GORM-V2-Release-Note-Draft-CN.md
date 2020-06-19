@@ -484,6 +484,18 @@ DB.Model(&user).Omit([]string{"Role"}).Update(User{Name: "jinzhu", Role: "admin"
 * 在执行一次操作过程中，GORM 会创建一个 `Statement` 对象，所有的 API 都将为这个 `Statement` 添加 `Clause`, 最终 GORM 将会在 callbacks 中根据这次 `Statement` 所包含的 `Clauses` 生成最终 `SQL` 语句并执行
 * 对于不同的数据库来说，相同的 Clause 可能会生成的不同的 SQL
 
+#### Group Conditions
+
+```go
+db.Where(
+  db.Where("pizza = ?", "pepperoni").Where(db.Where("size = ?", "small").Or("size = ?", "medium")),
+).Or(
+  db.Where("pizza = ?", "hawaiian").Where("size = ?", "xlarge"),
+).Find(&pizzas)
+
+// SELECT * FROM pizzas WHERE (pizza = 'pepperoni' AND (size = 'small' OR size = 'medium')) OR (pizza = 'hawaiian' AND size = 'xlarge')
+```
+
 #### Upsert
 
 GORM 通过 `clause.OnConflict` 对不同数据库 (Sqlite, MySQL, PostgreSQL, SQL Server) 提供了兼容的 Upsert 支持

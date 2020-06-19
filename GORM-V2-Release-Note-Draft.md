@@ -485,6 +485,18 @@ DB.Model(&user).Omit([]string{"Role"}).Update(User{Name: "jinzhu", Role: "admin"
 * When performing an operation, GORM creates a `Statement` object, all APIs add/change `Clause` for the `Statement`, at last, GORM generated SQL based on those clauses
 * For different databases, Clauses may generate different SQL
 
+#### Group Conditions
+
+```go
+db.Where(
+  db.Where("pizza = ?", "pepperoni").Where(db.Where("size = ?", "small").Or("size = ?", "medium")),
+).Or(
+  db.Where("pizza = ?", "hawaiian").Where("size = ?", "xlarge"),
+).Find(&pizzas)
+
+// SELECT * FROM pizzas WHERE (pizza = 'pepperoni' AND (size = 'small' OR size = 'medium')) OR (pizza = 'hawaiian' AND size = 'xlarge')
+```
+
 #### Upsert
 
 `clause.OnConflict` provides compatible Upsert support for different databases (SQLite, MySQL, PostgreSQL, SQL Server)
