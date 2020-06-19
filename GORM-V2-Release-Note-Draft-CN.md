@@ -11,6 +11,7 @@ GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境�
 * 性能优化
 * 代码模块化
 * Context、批量插入、Prepared Statment、DryRun 模式、Join Preload, Find 到 Map, FindInBatches 支持
+* SavePoint/RollbackTo/Nested Transaction 支持
 * 关联关系优化，多对多中间表替换优化，Association 模式对批量数据支持及优化
 * SQL Builder 优化, Upsert, Locking, Optimizer/Index/Comment Hints 支持
 * 插入时间、更新时间可支持多个字段，加入了对 unix (nano) second 的支持
@@ -29,7 +30,7 @@ GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境�
 #### 安装
 
 ```sh
-go get gorm.io/gorm@v0.2.8
+go get gorm.io/gorm@v0.2.9
 ```
 
 #### 使用
@@ -172,6 +173,41 @@ result := DB.Where("processed = ?", false).FindInBatches(&results, 100, func(tx 
 
 result.Error // 本次操作返回的错误
 result.RowsAffected // 本次操作所有数据的数量
+```
+
+### SavePoint, RollbackTo 支持
+
+```go
+tx := DB.Begin()
+tx.Create(&user1)
+
+tx.SavePoint("sp1")
+tx.Create(&user2)
+tx.RollbackTo("sp1") // 回滚用户2的创建
+
+tx.Commit() // Commit 用户1的创建
+```
+
+### Nested Transaction 支持
+
+```go
+DB.Transaction(func(tx *gorm.DB) error {
+  tx.Create(&user1)
+
+  tx.Transaction(func(tx2 *gorm.DB) error {
+    tx.Create(&user2)
+    return errors.New("rollback user2") // 回滚用户2的创建
+  })
+
+  tx.Transaction(func(tx2 *gorm.DB) error {
+    tx.Create(&user3)
+    return nil
+  })
+
+  return nil
+})
+
+// Commit 用户1, 用户3的创建
 ```
 
 ### 关联关系支持优化

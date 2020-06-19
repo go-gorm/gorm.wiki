@@ -11,6 +11,7 @@ GORM 2.0 is not yet released, currently, in the public beta stage, it has been u
 * Performance
 * Modularity
 * Context, Batch Insert, Prepared Statment, DryRun Mode, Join Preload, Find To Map, FindInBatches
+* SavePoint/RollbackTo/Nested Transaction Support
 * Association improvements, Modify Join Table for Many2Many, Association Mode for batch data
 * SQL Builder, Upsert, Locking, Optimizer/Index/Comment Hints supports
 * Multiple fields support for auto creating/updating time, which also support unix (nano) seconds
@@ -29,7 +30,7 @@ GORM 2.0 is not yet released, currently, in the public beta stage, it has been u
 #### Install
 
 ```sh
-go get gorm.io/gorm@v0.2.8  // public beta version
+go get gorm.io/gorm@v0.2.9  // public beta version
 ```
 
 #### Usage
@@ -173,6 +174,41 @@ result := DB.Where("processed = ?", false).FindInBatches(&results, 100, func(tx 
 
 result.Error // returned error
 result.RowsAffected // number of records in all batches
+```
+
+### SavePoint, RollbackTo Support
+
+```go
+tx := DB.Begin()
+tx.Create(&user1)
+
+tx.SavePoint("sp1")
+tx.Create(&user2)
+tx.RollbackTo("sp1") // Rollback user2
+
+tx.Commit() // Commit user1
+```
+
+### Nested Transaction Support
+
+```go
+DB.Transaction(func(tx *gorm.DB) error {
+  tx.Create(&user1)
+
+  tx.Transaction(func(tx2 *gorm.DB) error {
+    tx.Create(&user2)
+    return errors.New("rollback user2") // Rollback user2
+  })
+
+  tx.Transaction(func(tx2 *gorm.DB) error {
+    tx.Create(&user3)
+    return nil
+  })
+
+  return nil
+})
+
+// Commit user1, user3
 ```
 
 ### Association improvements
