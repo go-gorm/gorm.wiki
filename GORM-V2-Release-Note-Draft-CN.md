@@ -212,7 +212,7 @@ type Blog struct {
   Body       string
   // 默认用使用对象的全部主键 (ID, Locale) 来创建关联表
   Tags       []Tag `gorm:"many2many:blog_tags;"`
-  // 对于 BLog, Tag 都将只使用 ID 做为主键
+  // 对于 Blog, Tag 都将只使用 ID 做为主键
   SharedTags []Tag `gorm:"many2many:shared_blog_tags;ForeignKey:id;References:id"`
   // 对于 Blog 使用ID, Locale作为主键, Tag 只使用ID做为主键
   LocaleTags []Tag `gorm:"many2many:locale_blog_tags;ForeignKey:id,locale;References:id"`
