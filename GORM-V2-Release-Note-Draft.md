@@ -12,7 +12,7 @@ GORM 2.0 is not yet released, currently, in the public beta stage, it has been u
 * Modularity
 * Context, Batch Insert, Prepared Statment, DryRun Mode, Join Preload, Find To Map, FindInBatches
 * SavePoint/RollbackTo/Nested Transaction Support
-* Association improvements, Modify Join Table for Many2Many, Association Mode for batch data
+* Association improvements (On Delete/Update), Modify Join Table for Many2Many, Association Mode for batch data
 * SQL Builder, Upsert, Locking, Optimizer/Index/Comment Hints supports
 * Multiple fields support for auto creating/updating time, which also support unix (nano) seconds
 * Field permissions support: readonly, writeonly, createonly, updateonly, ignored
@@ -253,6 +253,22 @@ type Blog struct {
   SharedTags []Tag `gorm:"many2many:shared_blog_tags;ForeignKey:id;References:id"`
   // Using `ID`, `Locale` as foreign key for Blog, Using `ID` as foreign key for Tag
   LocaleTags []Tag `gorm:"many2many:locale_blog_tags;ForeignKey:id,locale;References:id"`
+}
+```
+
+#### Association On Delete/Update Support
+
+```go
+type Profile struct {
+  gorm.Model
+  Refer string
+  Name  string
+}
+
+type User struct {
+  gorm.Model
+  Profile   Profile `gorm:"Constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+  ProfileID int
 }
 ```
 

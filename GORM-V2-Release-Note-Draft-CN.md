@@ -12,7 +12,7 @@ GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境�
 * 代码模块化
 * Context、批量插入、Prepared Statment、DryRun 模式、Join Preload, Find 到 Map, FindInBatches 支持
 * SavePoint/RollbackTo/Nested Transaction 支持
-* 关联关系优化，多对多中间表替换优化，Association 模式对批量数据支持及优化
+* 关联关系优化 (On Delete/Update)，多对多中间表替换优化，Association 模式对批量数据支持及优化
 * SQL Builder 优化, Upsert, Locking, Optimizer/Index/Comment Hints 支持
 * 插入时间、更新时间可支持多个字段，加入了对 unix (nano) second 的支持
 * 字段多重权限支持：只读、只允许创建、只允许更新、只写、完全忽略
@@ -252,6 +252,22 @@ type Blog struct {
   SharedTags []Tag `gorm:"many2many:shared_blog_tags;ForeignKey:id;References:id"`
   // 对于 Blog 使用ID, Locale作为主键, Tag 只使用ID做为主键
   LocaleTags []Tag `gorm:"many2many:locale_blog_tags;ForeignKey:id,locale;References:id"`
+}
+```
+
+#### 关联 On Delete/Update 支持
+
+```go
+type Profile struct {
+  gorm.Model
+  Refer string
+  Name  string
+}
+
+type User struct {
+  gorm.Model
+  Profile   Profile `gorm:"Constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
+  ProfileID int
 }
 ```
 
