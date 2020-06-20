@@ -272,6 +272,16 @@ type User struct {
 }
 ```
 
+#### clause.Associations with Select, Omit, Preload
+
+```go
+// Preload all associations when query user
+DB.Preload(clause.Associations).First(&user)
+
+// Skip save all associations when creating user
+DB.Omit(clause.Associations).Create(&user)
+```
+
 ### Modify Join Table for Many2Many
 
 Easier to setup Many2Many's `JoinTable`，the `JoinTable` can be a full-featured model, like having `Soft Delete`，`Hooks` supports, and define more fields

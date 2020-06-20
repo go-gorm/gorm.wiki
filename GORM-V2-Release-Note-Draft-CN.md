@@ -271,6 +271,16 @@ type User struct {
 }
 ```
 
+#### Select, Omit, Preload 对 clause.Associations 支持
+
+```go
+// 在查询时加载所有的关联
+DB.Preload(clause.Associations).First(&user)
+
+// 在保存时跳过所有的关联的保存
+DB.Omit(clause.Associations).Create(&user)
+```
+
 ### 多对多中间表替换优化
 
 可以更简单的来设置 `Many2Many` 的 `JoinTable`，替换后的 `JoinTable` 可获得普通模型的全部功能，例如 `Soft Delete`，`Hooks` 等功能支持，也可以添加更多字段
