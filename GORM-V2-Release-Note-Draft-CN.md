@@ -30,7 +30,7 @@ GORM 2.0 现处于公测阶段，已部署于多个用户的生产服务环境�
 #### 安装
 
 ```sh
-go get gorm.io/gorm@v0.2.12
+go get gorm.io/gorm@v0.2.13
 ```
 
 #### 使用
@@ -361,7 +361,7 @@ type User struct {
 
 ### 全新的Migrator
 
-* Migrator 在创建表时将会自动创建数据库的外键 (在使用 `DropTable` 删除表时会忽略/删除相关外键约束，来避免删除失败)
+* Migrator 在创建表时将会自动创建数据库的外键 (初始化时使用 `DisableForeignKeyConstraintWhenMigrating` 可取消自动创建) (在使用 `DropTable` 删除表时会忽略/删除相关外键约束，来避免删除失败)
 * Migrator 更加独立，对各数据库提供了更好的支持，保证统一的 API 接口，因此可基于其设计更方便的 `Migrator Tool` (例如: sqlite 原生不支持 `ALTER COLUMN`, `DROP COLUMN`，在做相关操作时，会在事务内使用修改后的表信息新建临时表，导入原数据，并在删除原表后，将临时表重命名为原表名)
 * 支持通过 Tag 设置 Check 约束
 * 更丰富的 Tag 设置索引选项

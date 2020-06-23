@@ -30,7 +30,7 @@ GORM 2.0 is not yet released, currently, in the public beta stage, it has been u
 #### Install
 
 ```sh
-go get gorm.io/gorm@v0.2.12  // public beta version
+go get gorm.io/gorm@v0.2.13  // public beta version
 ```
 
 #### Usage
@@ -362,7 +362,7 @@ type User struct {
 
 ### All new Migrator
 
-* Migrator will create database foreign keys (and ignore or delete foreign key constraint when `DropTable`)
+* Migrator will create database foreign keys (use `DisableForeignKeyConstraintWhenMigrating` during initialization to disable this feature) (and ignore or delete foreign key constraint when `DropTable`)
 * Migrator is more independent, providing better support for each database and unified API interfaces. we can design better migrate tools based on it (for example SQLite doesn't support `ALTER COLUMN`, `DROP COLUMN`, GORM will create a new table as the one you are trying to change, copy all data, drop the old table, rename the new table)
 * Support to set `check` constraint through the tag
 * Enhanced tag setting for `index`
