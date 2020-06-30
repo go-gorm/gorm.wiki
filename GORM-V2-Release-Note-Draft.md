@@ -430,15 +430,37 @@ func (user *User) BeforeCreate(tx *gorm.DB) error {
 }
 ```
 
-#### Hooks can modify updating value without `SetColumn`
+#### Use `Changed` to check fields changed or not
 
-You can modify updating value without using `SetColumn` anymore (Note: need to declare hook methods with pointer receivers to modify its value)
+When updating with `Update`, `Updates`, You can use `Changed` method in Hooks `BeforeUpdate`, `BeforeSave` to check a field changed or not
 
 ```go
 func (user *User) BeforeUpdate(tx *gorm.DB) error {
-  user.Age = 18
+  if tx.Statement.Changed("Name", "Admin") { // if Name or Role changed
+    tx.Statement.SetColumn("Age", 18)
+  }
+
+  if tx.Statement.Changed() { // if any fields changed
+    tx.Statement.SetColumn("Age", 18)
+  }
   return nil
 }
+
+DB.Model(&user).Update("Name", "Jinzhu") // update field `Name` to `Jinzhu`
+DB.Model(&user).Updates(map[string]interface{}{"name": "Jinzhu", "admin": false}) // update field `Name` to `Jinzhu`, `Admin` to false
+DB.Model(&user).Updates(User{Name: "Jinzhu", Admin: false}) // Update none zero fields when using struct as argument, will only update `Name` to `Jinzhu`
+
+DB.Model(&user).Select("Name", "Admin").Updates(User{Name: "Jinzhu"}) // update selected fields `Name`, `Admin`，`Admin` will be updated to zero value (false)
+DB.Model(&user).Select("Name", "Admin").Updates(map[string]interface{}{"Name": "Jinzhu"}) // update selected fields exists in the map, will only update field `Name` to `Jinzhu`
+
+// Attention: `Changed` will only check the field value of `Update` / `Updates` equals `Model`'s field value, it returns true if not equal and the field will be saved
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Updates(map[string]interface{"name": "jinzhu2"}) // Changed("Name") => true
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Updates(map[string]interface{"name": "jinzhu"}) // Changed("Name") => false, `Name` not changed
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Select("Admin").Updates(map[string]interface{"name": "jinzhu2", "admin": false}) // Changed("Name") => false, `Name` not selected to update
+
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Updates(User{Name: "jinzhu2"}) // Changed("Name") => true
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Updates(User{Name: "jinzhu"})  // Changed("Name") => false, `Name` not changed
+DB.Model(&User{ID: 1, Name: "jinzhu"}).Select("Admin").Updates(User{Name: "jinzhu2"}) // Changed("Name") => false, `Name` not selected to update
 ```
 
 ### TableName method
