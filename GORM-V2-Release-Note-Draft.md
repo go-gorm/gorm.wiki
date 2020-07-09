@@ -30,7 +30,7 @@ GORM 2.0 is not yet released, currently, in the public beta stage, it has been u
 #### Install
 
 ```sh
-go get gorm.io/gorm@v0.2.18  // public beta version
+go get gorm.io/gorm@v0.2.20  // public beta version
 ```
 
 #### Usage
