@@ -435,7 +435,7 @@ func (user *User) BeforeCreate(tx *gorm.DB) error {
 
 ```go
 func (user *User) BeforeUpdate(tx *gorm.DB) error {
-  if tx.Statement.Changed("Name", "Admin") { // 如果 Name 或者 Role 被修改
+  if tx.Statement.Changed("Name", "Admin") { // 如果 Name 或者 Admin 被修改
     tx.Statement.SetColumn("Age", 18)
   }
 
