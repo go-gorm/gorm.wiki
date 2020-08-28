@@ -1,3 +1,7 @@
+Visit https://gorm.io/docs/v2_release_note.html for the latest release note
+
+---
+
 # GORM 2.0 Release Note (Draft)
 
 GORM 2.0 is rewritten from scratch based on feedback we received in the last few years, it introduces some incompatible-API change.
