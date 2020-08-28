@@ -1,3 +1,6 @@
+# 访问 https://gorm.io/zh_CN/docs/v2_release_note.html 获取最新版
+
+---
 # GORM 2.0 Release Note (Draft)
 
 GORM 2.0 版是基于用户过去几年中的反馈进行思考后的重写，在该发行版本中将会引入不兼容 API 改动。
